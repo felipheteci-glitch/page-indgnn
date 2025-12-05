@@ -1,0 +1,51 @@
+body {
+    color: white;
+    background-color: black;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+ul {
+    display: flex;
+    justify-content: space-between;
+    list-style-type: none;
+    align-items: center;
+    padding: 16px;
+}
+
+img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+footer img {
+    width: 40px;
+    height: 40px;
+    border: none;
+}
+
+button {
+    padding: 10px 30px;
+    font-size: 18px;
+    border: none;
+    background-color: orangered; 
+    color: white;
+    border-radius: 10px;
+    cursor: pointer; 
+}
+ 
+footer a {
+    color: white;
+    list-style-type: none;
+    text-decoration: none;
+}
+
+body {
+    background-image: url(baneer_baber.png);
+    background-position: center;
+    background-size: cover;       
+    background-repeat: no-repeat; 
+    background-attachment: none;
+    height: 100vh;
+}

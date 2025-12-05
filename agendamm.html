@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendamento</title>
+<style>
+body { font-family: Arial; background-color: #000; color: white; margin: 20px; }
+h2 { color: white; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; color: white; }
+th, td { border: 1px solid #555; padding: 10px; text-align: center; }
+th { background-color: #111; }
+tr:nth-child(even) td { background-color: #0f0f0f; }
+tr:nth-child(odd) td { background-color: #1a1a1a; }
+.horario { cursor:pointer; padding:5px; display:block; border-radius:5px; background-color:#222; color:white; }
+.horario:hover { background-color:#333; }
+.horario.selecionado { background-color:#4CAF50; font-weight:bold; }
+.horario.ocupado { background-color:#880000 !important; color:white; cursor:not-allowed; }
+#btnEnviar, #btnLimpar { margin-top:20px; padding:12px 25px; font-size:16px; border:none; border-radius:8px; cursor:pointer; }
+#btnEnviar { background-color:orangered; color:white; }
+#btnEnviar:hover { background-color:#ff4f1a; }
+#btnLimpar { background-color:#444; color:white; margin-left:10px; }
+#btnLimpar:hover { background-color:#666; }
+select, input[type="text"] { padding:8px; background-color:#111; color:white; border:1px solid #555; border-radius:5px; width:100%; max-width:300px; }
+label { color:white; }
+.almoco { background:#663300 !important; font-weight:bold; color:white; text-align:center; }
+#btnZap { background-color:#25D366; color:white; padding:12px 20px; font-size:16px; border:none; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:10px; }
+#btnZap:hover { background-color:#1ebe5d; }
+#btnZap img { width:20px; height:20px; }
+</style>
+</head>
+<body>
+
+<h2>Agendamento</h2>
+
+<table>
+<tr>
+    <th>Horários</th>
+    <th>Segunda</th>
+    <th>Terça</th>
+    <th>Quarta</th>
+    <th>Quinta</th>
+    <th>Sexta</th>
+    <th>Sábado</th>
+</tr>
+
+<tr>
+    <td>08:30</td>
+    <td><div class="horario" data-dia="0" data-horario="08:30">08:30</div></td>
+    <td><div class="horario" data-dia="1" data-horario="08:30">08:30</div></td>
+    <td><div class="horario" data-dia="2" data-horario="08:30">08:30</div></td>
+    <td><div class="horario" data-dia="3" data-horario="08:30">08:30</div></td>
+    <td><div class="horario" data-dia="4" data-horario="08:30">08:30</div></td>
+    <td><div class="horario" data-dia="5" data-horario="08:30">08:30</div></td>
+</tr>
+
+<tr>
+    <td>09:40</td>
+    <td><div class="horario" data-dia="0" data-horario="09:40">09:40</div></td>
+    <td><div class="horario" data-dia="1" data-horario="09:40">09:40</div></td>
+    <td><div class="horario" data-dia="2" data-horario="09:40">09:40</div></td>
+    <td><div class="horario" data-dia="3" data-horario="09:40">09:40</div></td>
+    <td><div class="horario" data-dia="4" data-horario="09:40">09:40</div></td>
+    <td><div class="horario" data-dia="5" data-horario="09:40">09:40</div></td>
+</tr>
+
+<tr>
+    <td>10:30</td>
+    <td><div class="horario" data-dia="0" data-horario="10:30">10:30</div></td>
+    <td><div class="horario" data-dia="1" data-horario="10:30">10:30</div></td>
+    <td><div class="horario" data-dia="2" data-horario="10:30">10:30</div></td>
+    <td><div class="horario" data-dia="3" data-horario="10:30">10:30</div></td>
+    <td><div class="horario" data-dia="4" data-horario="10:30">10:30</div></td>
+    <td><div class="horario" data-dia="5" data-horario="10:30">10:30</div></td>
+</tr>
+
+<tr>
+    <td>11:20</td>
+    <td><div class="horario" data-dia="0" data-horario="11:20">11:20</div></td>
+    <td><div class="horario" data-dia="1" data-horario="11:20">11:20</div></td>
+    <td><div class="horario" data-dia="2" data-horario="11:20">11:20</div></td>
+    <td><div class="horario" data-dia="3" data-horario="11:20">11:20</div></td>
+    <td><div class="horario" data-dia="4" data-horario="11:20">11:20</div></td>
+    <td><div class="horario" data-dia="5" data-horario="11:20">11:20</div></td>
+</tr>
+
+<tr><td colspan="7" class="almoco">Almoço</td></tr>
+
+<tr>
+    <td>14:00</td>
+    <td><div class="horario" data-dia="0" data-horario="14:00">14:00</div></td>
+    <td><div class="horario" data-dia="1" data-horario="14:00">14:00</div></td>
+    <td><div class="horario" data-dia="2" data-horario="14:00">14:00</div></td>
+    <td><div class="horario" data-dia="3" data-horario="14:00">14:00</div></td>
+    <td><div class="horario" data-dia="4" data-horario="14:00">14:00</div></td>
+    <td><div class="horario" data-dia="5" data-horario="14:00">14:00</div></td>
+</tr>
+
+<tr>
+    <td>14:40</td>
+    <td><div class="horario" data-dia="0" data-horario="14:40">14:40</div></td>
+    <td><div class="horario" data-dia="1" data-horario="14:40">14:40</div></td>
+    <td><div class="horario" data-dia="2" data-horario="14:40">14:40</div></td>
+    <td><div class="horario" data-dia="3" data-horario="14:40">14:40</div></td>
+    <td><div class="horario" data-dia="4" data-horario="14:40">14:40</div></td>
+    <td><div class="horario" data-dia="5" data-horario="14:40">14:40</div></td>
+</tr>
+
+<tr>
+    <td>15:40</td>
+    <td><div class="horario" data-dia="0" data-horario="15:40">15:40</div></td>
+    <td><div class="horario" data-dia="1" data-horario="15:40">15:40</div></td>
+    <td><div class="horario" data-dia="2" data-horario="15:40">15:40</div></td>
+    <td><div class="horario" data-dia="3" data-horario="15:40">15:40</div></td>
+    <td><div class="horario" data-dia="4" data-horario="15:40">15:40</div></td>
+    <td><div class="horario" data-dia="5" data-horario="15:40">15:40</div></td>
+</tr>
+
+<tr>
+    <td>16:40</td>
+    <td><div class="horario" data-dia="0" data-horario="16:40">16:40</div></td>
+    <td><div class="horario" data-dia="1" data-horario="16:40">16:40</div></td>
+    <td><div class="horario" data-dia="2" data-horario="16:40">16:40</div></td>
+    <td><div class="horario" data-dia="3" data-horario="16:40">16:40</div></td>
+    <td><div class="horario" data-dia="4" data-horario="16:40">16:40</div></td>
+    <td><div class="horario" data-dia="5" data-horario="16:40">16:40</div></td>
+</tr>
+
+<tr>
+    <td>17:35</td>
+    <td><div class="horario" data-dia="0" data-horario="17:35">17:35</div></td>
+    <td><div class="horario" data-dia="1" data-horario="17:35">17:35</div></td>
+    <td><div class="horario" data-dia="2" data-horario="17:35">17:35</div></td>
+    <td><div class="horario" data-dia="3" data-horario="17:35">17:35</div></td>
+    <td><div class="horario" data-dia="4" data-horario="17:35">17:35</div></td>
+    <td><div class="horario" data-dia="5" data-horario="17:35">17:35</div></td>
+</tr>
+
+<tr>
+    <td>18:00</td>
+    <td><div class="horario" data-dia="0" data-horario="18:00">18:00</div></td>
+    <td><div class="horario" data-dia="1" data-horario="18:00">18:00</div></td>
+    <td><div class="horario" data-dia="2" data-horario="18:00">18:00</div></td>
+    <td><div class="horario" data-dia="3" data-horario="18:00">18:00</div></td>
+    <td><div class="horario" data-dia="4" data-horario="18:00">18:00</div></td>
+    <td><div class="horario" data-dia="5" data-horario="18:00">18:00</div></td>
+</tr>
+
+</table>
+
+<br><br>
+<label for="nomeCliente">Nome do Cliente:</label>
+<input type="text" id="nomeCliente" placeholder="Digite seu nome" required>
+<label for="telefone">Telefone:</label>
+<input type="tel" id="telefone" name="telefone" placeholder="(DDD) 9 0000-0000" required>
+<br><br>
+<label>Escolha o serviço:</label>
+<select id="servico" required>
+    <option value="">-- selecione --</option>
+    <option value="Corte Masculino">Corte Masculino</option>
+    <option value="Corte + Barba">Corte + Barba</option>
+    <option value="Sobrancelha + Corte Masculino">Sobrancelha + Corte Masculino</option>
+    <option value="Luzes">Luzes</option>
+    <option value="Luzes + Corte">Luzes + Corte</option>
+    <option value="Luzes + Corte + Sobrancelha">Luzes + Corte + Sobrancelha</option>
+</select>
+
+<br><br>
+<button id="btnEnviar">Enviar Agendamento</button>
+<button id="btnLimpar">Limpar Seleção</button>
+
+<br><br>
+<h2>Ou fale conosco <br> Aqui:</h2>
+<button id="btnZap" onclick="window.location.href='https://wa.me/5584994029361';">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"> WhatsApp
+</button>
+
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+let selecionado = null;
+
+function getSemanaAtual(){
+    const hoje = new Date();
+    const inicioAno = new Date(hoje.getFullYear(),0,1);
+    return Math.ceil((hoje-inicioAno)/(1000*60*60*24*7));
+}
+
+function resetSemanal(){
+    const semanaSalva = localStorage.getItem("semana");
+    const semanaAtual = getSemanaAtual();
+    if(semanaSalva != semanaAtual){
+        localStorage.removeItem("horariosOcupados");
+        localStorage.setItem("semana", semanaAtual);
+    }
+}
+
+function carregarHorarios(){
+    const ocupados = JSON.parse(localStorage.getItem("horariosOcupados")) || [];
+    document.querySelectorAll(".horario").forEach(h=>{
+        const chave = h.dataset.dia + "_" + h.dataset.horario;
+        if(ocupados.includes(chave)) h.classList.add("ocupado");
+        else h.classList.remove("ocupado");
+    });
+}
+
+function marcarOcupado(dia, horario){
+    let ocupados = JSON.parse(localStorage.getItem("horariosOcupados")) || [];
+    const chave = dia + "_" + horario;
+    if(!ocupados.includes(chave)){
+        ocupados.push(chave);
+        localStorage.setItem("horariosOcupados", JSON.stringify(ocupados));
+    }
+}
+
+resetSemanal();
+carregarHorarios();
+
+document.querySelectorAll(".horario").forEach(h=>{
+    h.addEventListener("click", ()=>{
+        if(h.classList.contains("ocupado")){ alert("Esse horário já está ocupado!"); return; }
+        if(selecionado) selecionado.classList.remove("selecionado");
+        h.classList.add("selecionado");
+        selecionado = h;
+    });
+});
+
+document.getElementById("btnLimpar").addEventListener("click", ()=>{
+    if(selecionado) selecionado.classList.remove("selecionado");
+    selecionado = null;
+});
+
+
+// 🔥 WEB3FORMS AQUI (SEM ALTERAR NADA NO HTML DO SITE)
+document.getElementById("btnEnviar").addEventListener("click", async ()=>{
+
+    const nome = document.getElementById("nomeCliente").value.trim();
+    const servico = document.getElementById("servico").value;
+    const contato = document.getElementById("telefone").value;
+
+    if(!nome){ alert("Digite seu nome"); return; }
+    if(!servico){ alert("Escolha um serviço"); return; }
+    if(!selecionado){ alert("Selecione um horário"); return; }
+    if(!contato){ alert("Digite seu número de telefone"); return; }
+     
+    const dia = selecionado.dataset.dia;
+    const horario = selecionado.dataset.horario;
+
+    marcarOcupado(dia, horario);
+
+    const formData = new FormData();
+    formData.append("access_key", "18ede612-0f7c-41b3-b694-7f7a4de65532");
+    formData.append("name", nome);
+    formData.append("servico", servico);
+    formData.append("horario", horario);
+
+    const botao = document.getElementById("btnEnviar");
+    const textoOriginal = botao.textContent;
+    botao.textContent = "Enviando...";
+    botao.disabled = true;
+
+    try{
+        const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: formData
+        });
+
+        if(res.ok){
+            alert("Agendamento enviado com sucesso!");
+            selecionado.classList.add("ocupado");
+            selecionado.classList.remove("selecionado");
+            selecionado = null;
+            document.getElementById("nomeCliente").value = "";
+            document.getElementById("servico").value = "";
+            carregarHorarios();
+        } else {
+            alert("Erro ao enviar.");
+        }
+
+    } catch(e){
+        alert("Erro ao enviar o agendamento.");
+    }
+
+    botao.textContent = textoOriginal;
+    botao.disabled = false;
+});
+</script>
+
+</body>
+</html>
